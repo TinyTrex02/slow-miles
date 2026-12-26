@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow Miles</title>
+<link rel="stylesheet" href="node_modules/@fontsource-variable/overpass/index.css">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body class="loading">
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="fade"></div>
+
+<section id="menu">
+  <h1>Slow Miles</h1>
+  <p class="lead">A long road, a good bike and someone telling you a story.</p>
+  <nav>
+    <button data-go="story"><b>Story ride</b><span>Pick a story, then ride while it plays</span></button>
+    <button data-go="free"><b>Free ride</b><span>Just the road, the music and small errands</span></button>
+    <button data-go="fast"><b>Fast ride</b><span>First person, night rain, open throttle</span></button>
+    <button data-go="map"><b>Map</b><span>Choose where to start</span></button>
+    <button data-go="sound"><b>Sound and music</b><span>Volumes, and add your own tracks</span></button>
+  </nav>
+</section>
+<div id="load"><h1>Slow Miles</h1><p>Unfolding the map</p></div>
+
+<div id="hud" hidden>
+  <div id="errand"></div>
+  <div id="tools"><button data-ui="map">Map <kbd>M</kbd></button><button data-ui="library">Stories <kbd>L</kbd></button><button data-ui="sound">Sound <kbd>O</kbd></button><button data-ui="menu">Menu <kbd>Esc</kbd></button></div>
+  <div id="place"></div>
+  <div id="pass"></div>
+  <div id="say" role="status"></div>
+  <div id="prompt"></div>
+  <div id="dash"><div id="speed"><b>0</b><span>km/h</span></div><div id="where"></div></div>
+  <div id="player" hidden>
+    <div class="ttl"><b></b><span></span></div>
+    <div class="bar"><i></i></div>
+    <div class="ctl"><button data-v="prev" aria-label="Previous chapter">Prev</button><button data-v="back">−15 s</button><button data-v="play" class="play">Pause</button><button data-v="fwd">+15 s</button><button data-v="next" aria-label="Next chapter">Next</button><time></time></div>
+  </div>
+  <div id="keys"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ride</span><span><kbd>E</kbd> cruise by itself</span><span><kbd>C</kbd> camera</span><span><kbd>Space</kbd> pause story</span><span>Drag to look around</span></div>
+</div>
+
+<dialog id="library"><header><h2>Stories</h2><button data-close>Close</button></header><div class="cols"><div id="books"></div><div id="detail"></div></div></dialog>
+<dialog id="map"><header><h2>The loop</h2><button data-close>Close</button></header><div class="cols"><canvas id="mapc" width="1200" height="1200" aria-label="Map of the loop. Click the road to travel there."></canvas><div id="mapside"></div></div></dialog>
+<dialog id="sound"><header><h2>Sound and music</h2><button data-close>Close</button></header>
+  <label>Narrator <input type="range" min="0" max="1" step=".01" data-vol="voice"></label>
+  <label>Music <input type="range" min="0" max="1" step=".01" data-vol="music"></label>
+  <label>Bike and weather <input type="range" min="0" max="1" step=".01" data-vol="ride"></label>
+  <p class="now">Now playing: <b id="trk"></b></p>
+  <div class="row"><button id="mus">Turn music off</button><button id="nxt">Next track</button></div>
+  <div class="row"><label class="file">Add music<input type="file" id="addm" accept="audio/*" multiple></label><label class="file">Add a story<input type="file" id="adds" accept="audio/*" multiple></label></div>
+  <p class="hint">Files added here last until you close the game. To keep them, put them in the <code>music</code> and <code>stories</code> folders.</p>
+  <label class="chk"><input type="checkbox" id="hq"> High detail (glow, sharper picture, more grass)</label>
+</dialog>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
