@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Slow Miles</title>
-<link rel="stylesheet" href="node_modules/@fontsource-variable/overpass/index.css">
+<link rel="stylesheet" href="vendor/overpass/overpass.css">
 <link rel="stylesheet" href="src/style.css">
-<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body class="loading">
 <canvas id="view" aria-label="Game view"></canvas>
@@ -49,7 +49,7 @@
   <p class="now">Now playing: <b id="trk"></b></p>
   <div class="row"><button id="mus">Turn music off</button><button id="nxt">Next track</button></div>
   <div class="row"><label class="file">Add music<input type="file" id="addm" accept="audio/*" multiple></label><label class="file">Add a story<input type="file" id="adds" accept="audio/*" multiple></label></div>
-  <p class="hint">Files added here last until you close the game. To keep them, put them in the <code>music</code> and <code>stories</code> folders.</p>
+  <p class="hint">Files added here last until you close the game. If you run the game from your own copy, put them in its <code>music</code> and <code>stories</code> folders to keep them.</p>
   <label class="chk"><input type="checkbox" id="hq"> High detail (glow, sharper picture, more grass)</label>
 </dialog>
 <script type="module" src="src/main.js"></script>
